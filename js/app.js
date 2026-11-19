@@ -1,9 +1,10 @@
 // Student page: sign-in, set menu, and the subject/verb practice.
-import * as api from "./api.js?v=20261118160102";
-import { showAuth } from "./auth.js?v=20261118160102";
-import { $, show, esc, showDone as showDoneScreen } from "./ui.js?v=20261118160102";
-import { openTrimSet } from "./trim.js?v=20261118160102";
-import { openChoiceSet } from "./mc.js?v=20261118160102";
+import * as api from "./api.js?v=20261119115517";
+import { showAuth } from "./auth.js?v=20261119115517";
+import { $, show, esc, showDone as showDoneScreen } from "./ui.js?v=20261119115517";
+import { openTrimSet } from "./trim.js?v=20261119115517";
+import { openChoiceSet } from "./mc.js?v=20261119115517";
+import { openLesson } from "./lesson.js?v=20261119115517";
 
 const state = {
   questions: [],
@@ -59,11 +60,12 @@ async function start() {
   await route();
 }
 
-// #subject-verb, #<multiple-choice set id>, or the menu
+// #subject-verb, #<multiple-choice set id>, #<set id>/lesson, or the menu
 async function route() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const [id, page] = decodeURIComponent(location.hash.slice(1)).split("/");
   const set = sets.find((x) => x.id === id);
   if (!set) return showMenu();
+  if (page === "lesson" && set.kind === "modifier") return openLesson(set);
   show("loading");
   if (set.kind === "subject_verb") return openSubjectVerb();
   if (set.kind === "trim_subject_verb") return openTrimSet(set);
@@ -79,6 +81,8 @@ const ICONS = {
   trim_subject_verb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h7"/><path d="M3 12h18" stroke-width="2.4"/><path d="M15 17h5"/></svg>',
   // square root over x: math
   math: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h3l3 7 5-16h7"/><path d="m14.5 10 5 6M19.5 10l-5 6"/></svg>',
+  // open book: a lesson
+  lesson: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"/><path d="M12 6.5v13"/></svg>',
   // highlighter over a line: find the modifier
   modifier: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="m14 4 5 5-8 8H6v-5l8-8Z"/><path d="m11.5 6.5 5 5"/></svg>',
 };
@@ -137,6 +141,19 @@ async function showMenu() {
         ${ring(answered, total)}
         <svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2.5 4.5 4.5L5 11.5"/></svg>`;
       group.appendChild(a);
+      // The Modifiers lesson is always one tap away from home.
+      if (set.kind === "modifier") {
+        const l = document.createElement("a");
+        l.className = "set-row lesson-row";
+        l.href = `#${encodeURIComponent(set.id)}/lesson`;
+        l.innerHTML = `
+          <span class="set-icon">${ICONS.lesson}</span>
+          <span class="set-text"><span class="set-name">Modifiers lesson</span>
+            <span class="set-blurb">How to spot and solve modifier questions. Open it any time.</span></span>
+          <span></span>
+          <svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2.5 4.5 4.5L5 11.5"/></svg>`;
+        group.appendChild(l);
+      }
     }
     list.appendChild(sec);
   });

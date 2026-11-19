@@ -1,7 +1,7 @@
 // "Cross out, then find": step 1 cross out the extra information, step 2 pick the
 // simple subject, step 3 pick the verb. Graded on the server when the student submits.
-import * as api from "./api.js?v=20261118160102";
-import { $, show, esc, showDone } from "./ui.js?v=20261118160102";
+import * as api from "./api.js?v=20261119115517";
+import { $, show, esc, showDone } from "./ui.js?v=20261119115517";
 
 const STEPS = ["cut", "subject", "predicate"];
 const st = {

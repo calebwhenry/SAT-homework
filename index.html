@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="css/tokens.css?v=20261118160102">
-  <link rel="stylesheet" href="css/style.css?v=20261118160102">
+  <link rel="stylesheet" href="css/tokens.css?v=20261119115517">
+  <link rel="stylesheet" href="css/style.css?v=20261119115517">
 </head>
 <body data-screen="loading">
   <!-- Dusk: one looping scene behind sign-in, home and the finished screen -->
@@ -92,7 +92,10 @@
       <div class="bar-row">
         <button class="pill-btn back-menu" data-go="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Homework</button>
         <div class="bar-title"><span id="mc-title" class="bar-set"></span><span id="mc-count" class="bar-count"></span></div>
-        <div class="who"><span class="who-name"></span><button class="pill-btn sign-out">Sign out</button></div>
+        <div class="bar-end">
+          <a id="mc-lesson" class="pill-btn lesson-pill" href="#" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 4.8-.8 7 .8 2.2-1.6 4.5-1.8 7-.8v11c-2.5-1-4.8-.8-7 .8-2.2-1.6-4.5-1.8-7-.8z"/><path d="M10 5.3v11"/></svg>Lesson</a>
+          <div class="who"><span class="who-name"></span><button class="pill-btn sign-out">Sign out</button></div>
+        </div>
       </div>
       <nav id="mc-strip" class="strip" aria-label="Questions"></nav>
     </header>
@@ -219,7 +222,7 @@
             <li><b>Highlight the modifier</b> in the passage (modifier questions only).</li>
             <li><b>Answer the question.</b> The choices are visible the whole time so you can use them as clues, but they unlock after the first steps.</li>
           </ol>
-          <button class="btn primary lesson-start" data-lesson-start>Start the questions</button>
+          <a class="btn primary lesson-start" data-lesson-start href="#">Start the questions</a>
         </section>
       </article>
     </main>
@@ -319,7 +322,7 @@
 
   <div id="loading" class="screen center"><div class="spinner" role="status" aria-label="Loading"></div></div>
 
-  <script src="js/refraction.js?v=20261118160102" defer></script>
-  <script type="module" src="js/app.js?v=20261118160102"></script>
+  <script src="js/refraction.js?v=20261119115517" defer></script>
+  <script type="module" src="js/app.js?v=20261119115517"></script>
 </body>
 </html>

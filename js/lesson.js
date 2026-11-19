@@ -1,17 +1,23 @@
-// The Modifiers lesson: shown before the first question, and from "Review the lesson".
-import { $, show } from "./ui.js?v=20261118160102";
+// The Modifiers lesson. It has its own address (#<set id>/lesson), so it can be opened any time:
+// from the home screen, the Lesson button on the question screen, or "Review the lesson".
+import { $, show } from "./ui.js?v=20261119115517";
 
-let onDone = null;
+const KEY = (id) => `lesson-seen:${id}`;
 
-export function openLesson(done) {
-  onDone = done;
+export function lessonSeen(setId) {
+  try { return localStorage.getItem(KEY(setId)) === "1"; } catch { return false; }
+}
+
+export function openLesson(set) {
+  const started = lessonSeen(set.id);   // seen before: they're coming back from the questions
+  try { localStorage.setItem(KEY(set.id), "1"); } catch { /* private mode: fine */ }
+  for (const b of document.querySelectorAll("[data-lesson-start]")) {
+    b.href = "#" + encodeURIComponent(set.id);
+    b.textContent = started ? "Back to the questions" : "Start the questions";
+  }
   show("lesson");
   $("lesson-scroll").scrollTop = 0;
   window.scrollTo(0, 0);
-}
-
-for (const b of document.querySelectorAll("[data-lesson-start]")) {
-  b.onclick = () => (onDone ? onDone() : (location.hash = ""));
 }
 
 // Practice check: tap the noun the modifier describes.

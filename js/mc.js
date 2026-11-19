@@ -1,10 +1,10 @@
 // Multiple-choice practice (question-bank sets), one question at a time.
 // Also runs Math (equations, figures, typed answers) and Grammar (Modifiers), which adds the
 // spot → highlight steps before the answer (see modifier.js).
-import * as api from "./api.js?v=20261118160102";
-import { $, show, esc, richText, showDone, typeset } from "./ui.js?v=20261118160102";
-import { tokenize, paragraphHtml, stepsHtml, isUnlocked } from "./modifier.js?v=20261118160102";
-import { openLesson } from "./lesson.js?v=20261118160102";
+import * as api from "./api.js?v=20261119115517";
+import { $, show, esc, richText, showDone, typeset } from "./ui.js?v=20261119115517";
+import { tokenize, paragraphHtml, stepsHtml, isUnlocked } from "./modifier.js?v=20261119115517";
+import { lessonSeen } from "./lesson.js?v=20261119115517";
 
 const LETTERS = ["A", "B", "C", "D"];
 const st = {
@@ -16,6 +16,7 @@ const st = {
   sel: {},       // modifiers: question id -> {a, b} words highlighted, not yet checked
   idx: 0,
   busy: false,
+  returnTo: null, // question to come back to after looking at the lesson
 };
 
 const cur = () => st.questions[st.idx];
@@ -45,13 +46,29 @@ export async function openChoiceSet(set) {
   }
   $("mc-title").textContent = set.title;
   $("mc").dataset.kind = set.kind;
+  const lesson = $("mc-lesson");
+  lesson.hidden = set.kind !== "modifier";
+  lesson.href = `#${encodeURIComponent(set.id)}/lesson`;
+  // Grammar (Modifiers) starts with the lesson the first time.
+  if (isMod() && !Object.keys(st.mod).length && !lessonSeen(set.id)) return location.replace(lesson.href);
+  // Coming back from the lesson: return to the same question.
+  if (st.returnTo !== null) {
+    const i = st.returnTo;
+    st.returnTo = null;
+    show("mc");
+    return goTo(i);
+  }
   const open = firstOpen();
   if (open === -1) return finish();
-  // Grammar (Modifiers) starts with the lesson until the first question is tried.
-  if (isMod() && !Object.keys(st.mod).length) return openLesson(() => { show("mc"); goTo(open); });
   show("mc");
   goTo(open);
 }
+
+// Remember where the student was when they open the lesson from a question.
+export function rememberSpot() {
+  if (!$("mc").hidden && st.set) st.returnTo = st.idx;
+}
+$("mc-lesson").addEventListener("click", rememberSpot);
 
 const isModQ = (set, q) => set.kind === "modifier" && blankPara(q) >= 0;
 
@@ -271,7 +288,7 @@ $("mc-steps").addEventListener("click", (e) => {
   if (b.dataset.spot) spot(b.dataset.spot === "yes");
   else if (b.id === "hl-check") checkHighlight();
   else if (b.id === "hl-clear") { delete st.sel[cur().id]; render(); }
-  else if ("lesson" in b.dataset) openLesson(() => { show("mc"); render(); });
+  else if ("lesson" in b.dataset) { rememberSpot(); location.hash = $("mc-lesson").getAttribute("href"); }
 });
 
 // Highlighting: drag across words, or tap a first word and then a last word.
