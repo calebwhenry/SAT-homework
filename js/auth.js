@@ -1,5 +1,5 @@
 // Sign-in / create-account form shared by the student page and the teacher dashboard.
-import * as api from "./api.js?v=20261113121554";
+import * as api from "./api.js?v=20261118160102";
 
 const $ = (id) => document.getElementById(id);
 

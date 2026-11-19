@@ -8,6 +8,8 @@ are handled:
   * hairline "spaces" (width < 1pt) that split words like "par ts" are dropped;
   * fonts are embedded without style names, so a span set in a different font
     from the rest of its paragraph (e.g. a book title) is marked <i>italic</i>.
+Underlined text (drawn as thin lines under the words, e.g. "the underlined sentence")
+is marked <u>underlined</u>.
 """
 import html, json, re, sys
 from collections import Counter
@@ -21,15 +23,35 @@ STEM = re.compile(r"^(Which choice|As used in the text|Based on the text|What do
 def page_lines(page):
     """Visual lines as (top, bottom, [(text, font)]): spans at the same height are
     merged left to right (quote marks and accented letters arrive as separate pieces)."""
+    rules = []   # thin horizontal strokes: candidate underlines
+    for d in page.get_drawings():
+        for it in d["items"]:
+            if it[0] == "l" and abs(it[1].y - it[2].y) < 0.6:
+                rules.append((min(it[1].x, it[2].x), max(it[1].x, it[2].x), it[1].y))
+            elif it[0] == "re" and it[1].height < 1.6 and it[1].width > 3:
+                rules.append((it[1].x0, it[1].x1, (it[1].y0 + it[1].y1) / 2))
+
+    def under(c):
+        x0, y0, x1, y1 = c["bbox"]; cx = (x0 + x1) / 2
+        return any(a - 0.5 <= cx <= b + 0.5 and y1 - 3.5 <= y <= y1 + 2.5 for a, b, y in rules)
+
     pieces = []
     for b in page.get_text("rawdict")["blocks"]:
         for l in b.get("lines", []):
             for s in l["spans"]:
                 chars = [c for c in s["chars"]
                          if not (c["c"] == " " and c["bbox"][2] - c["bbox"][0] < 1.0)]
-                if chars:
-                    pieces.append((s["bbox"][1], s["bbox"][3], chars[0]["bbox"][0], chars[-1]["bbox"][2],
-                                   "".join(c["c"] for c in chars), s["font"]))
+                # split the span into runs that are all underlined or all not
+                run = []
+                for c in chars + [None]:
+                    u = c is not None and (under(c) if c["c"] != " " else (run and run[-1][1]))
+                    if run and (c is None or u != run[-1][1]):
+                        cs = [r[0] for r in run]
+                        pieces.append((s["bbox"][1], s["bbox"][3], cs[0]["bbox"][0], cs[-1]["bbox"][2],
+                                       "".join(x["c"] for x in cs), (s["font"], bool(run[-1][1]))))
+                        run = []
+                    if c is not None:
+                        run.append((c, u))
     pieces.sort(key=lambda p: (p[0], p[2]))
     lines = []
     for top, bottom, x0, x1, text, font in pieces:
@@ -73,18 +95,22 @@ def to_html(para):
     weight = Counter()
     for t, f in spans:
         if f and t.strip():
-            weight[f] += len(t.strip())
+            weight[f[0]] += len(t.strip())
     main = weight.most_common(1)[0][0] if weight else None
     out = ""
     for t, f in spans:
         e = html.escape(t, quote=False)
         # A real italic run has letters; lone quotes, dashes and accented letters
         # just come from a fallback font.
-        italic = f and f != main and len(re.findall(r"[A-Za-z]", t)) >= 2
-        out += f"<i>{e}</i>" if italic else e
+        italic = f and f[0] != main and len(re.findall(r"[A-Za-z]", t)) >= 2
+        e = f"<i>{e}</i>" if italic else e
+        out += f"<u>{e}</u>" if f and f[1] and t.strip() else e
     out = re.sub(r"</i>([\s’'éüñíï]*)<i>", r"\1", out)   # rejoin a title split by an apostrophe or accent
     out = re.sub(r"<i>(\s+)", r"\1<i>", out)
     out = re.sub(r"(\s+)</i>", r"</i>\1", out)
+    out = re.sub(r"</u>(\s*)<u>", r"\1", out)   # one continuous underline
+    out = re.sub(r"(\s+)</u>", r"</u>\1", out)
+    out = re.sub(r"(?<=[A-Za-z])- (?=[A-Za-z])", "-", out)   # a hyphenated word that wrapped at a line end
     out = re.sub(r"[ \t]+", " ", out)
     out = re.sub(r" *\n *", "\n", out).strip()
     return out if verse else re.sub(r"\s+", " ", out)

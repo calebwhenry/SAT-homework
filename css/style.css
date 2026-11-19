@@ -515,7 +515,7 @@ a.set-row:hover::before, a.set-row:hover + a.set-row::before { background: trans
 }
 
 /* Practice and teacher: no video; a faint lavender light in the corner */
-body[data-screen="practice"], body[data-screen="mc"], body[data-screen="trim"] {
+body[data-screen="practice"], body[data-screen="mc"], body[data-screen="trim"], body[data-screen="lesson"] {
   background:
     radial-gradient(1200px 600px at 0% 0%, rgba(107, 47, 160, 0.07), transparent 60%),
     radial-gradient(900px 500px at 100% 100%, rgba(197, 141, 181, 0.07), transparent 60%),
@@ -539,3 +539,133 @@ body[data-screen="practice"], body[data-screen="mc"], body[data-screen="trim"] {
 .ambient video { position: relative; display: none; }
   .rise { animation: none; }
 }
+
+/* ---------- Homework 3: math ---------- */
+.no-passage .mc-sheet { grid-template-columns: 1fr; }
+.no-passage .mc-left { display: none; }
+.no-passage .mc-right { width: min(760px, 100%); margin: 0 auto; padding-top: 34px; }
+#mc[data-kind="math"] .mc-stem { font-weight: 500; font-size: 1.12rem; line-height: 1.6; }
+#mc[data-kind="math"] .choice { font-family: var(--font); }
+.mc-stem .katex-display { margin: 0.9em 0; font-weight: 400; }
+.katex { font-size: 1.08em; }
+.mc-figure { margin: 0 0 18px; }
+.mc-figure img {
+  display: block; max-width: 100%; max-height: 380px; width: auto; height: auto;
+  background: #fff; border-radius: 12px; padding: 10px;
+  box-shadow: inset 0 0 0 1px var(--separator);
+}
+.typed { display: grid; gap: 8px; max-width: 340px; }
+.typed label { font-weight: 600; font-size: var(--t-subhead); color: var(--label-2); }
+.typed input {
+  font: 600 1.35rem var(--font); letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+  height: 56px; padding: 0 16px; border: 0; border-radius: 14px;
+  background: var(--fill-2); color: var(--label); box-shadow: inset 0 0 0 1.5px var(--separator);
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+.typed input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--subj); background: var(--surface); }
+.typed.is-ok input { box-shadow: inset 0 0 0 2px var(--ok); background: var(--ok-soft); }
+.typed.is-bad input { box-shadow: inset 0 0 0 2px var(--bad); background: var(--bad-soft); text-decoration: line-through; text-decoration-color: var(--bad); }
+.typed-hint { margin: 0; font-size: var(--t-footnote); color: var(--label-2); }
+
+/* ---------- Homework 3: grammar (modifiers) ---------- */
+.mod-steps { margin: 0 0 20px; }
+.msteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--separator); }
+.mstep { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 14px 16px; background: var(--fill-2); }
+.mstep h3 { margin: 4px 0 0; font-size: var(--t-headline); line-height: 1.3; font-weight: 600; }
+.mstep-body > * + * { margin-top: 10px; }
+.mstep-n {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 var(--t-footnote) var(--font); color: var(--label-2); box-shadow: inset 0 0 0 1.5px var(--label-3);
+}
+.mstep.is-active { background: var(--surface); box-shadow: inset 3px 0 0 var(--subj); }
+.mstep.is-active .mstep-n { background: var(--subj); color: #fff; box-shadow: none; }
+.mstep.is-done .mstep-n, .mstep.is-skipped .mstep-n { background: var(--label-3); color: var(--surface); box-shadow: none; }
+.mstep.is-locked h3, .mstep.is-skipped h3 { color: var(--label-2); }
+.mstep-note { margin: 0; color: var(--label-2); font-size: var(--t-subhead); line-height: 1.45; }
+.mstep .fb-row { font-size: var(--t-subhead); line-height: 1.45; }
+.mstep .fb-text b { font-family: var(--font); }
+.yn { display: flex; gap: 10px; }
+.yn-btn { min-width: 96px; min-height: 44px; font-size: var(--t-headline); }
+.yn-btn:hover:not(:disabled) { background: var(--subj-soft); box-shadow: inset 0 0 0 1.5px var(--subj); }
+.mstep-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.hl-preview {
+  font-family: var(--font-read); font-size: 1.02rem; line-height: 1.45;
+  padding: 10px 12px; border-radius: 10px; background: var(--subj-soft); color: var(--label);
+}
+.hl-preview.empty { background: transparent; box-shadow: inset 0 0 0 1px dashed var(--separator); color: var(--label-3); font-family: var(--font); font-size: var(--t-subhead); border: 1px dashed var(--label-4); }
+.lesson-link {
+  margin-top: 10px; border: 0; background: none; padding: 6px 2px; cursor: pointer;
+  font: 600 var(--t-subhead) var(--font); color: var(--subj);
+}
+.lesson-link:hover { text-decoration: underline; }
+.mc-choices.locked .choice { opacity: 0.55; filter: saturate(0.6); }
+.mc-choices.locked { position: relative; }
+
+/* the passage paragraph with the blank, word by word */
+.hl-para .hw, .hl-para .hg { transition: background var(--dur-fast) var(--ease-out); padding: 2px 0; }
+.hl-para .hw.first { border-radius: 5px 0 0 5px; padding-left: 3px; margin-left: -3px; }
+.hl-para .hw.last { border-radius: 0 5px 5px 0; padding-right: 3px; margin-right: -3px; }
+.hl-para .hw.first.last { border-radius: 5px; }
+.hl-para.live .hw:not(.hw-blank) { cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+@media (hover: hover) { .hl-para.live .hw:not(.hw-blank):not(.sel):hover { background: var(--fill); border-radius: 5px; } }
+.hl-para.live { -webkit-user-select: none; user-select: none; }
+.hl-para .sel { background: var(--subj-soft); box-shadow: inset 0 -2px 0 var(--subj); }
+.hl-para .hl-right { background: var(--ok-soft); box-shadow: inset 0 -2px 0 var(--ok); }
+.hl-para .hw.hl-mine { text-decoration: underline wavy var(--bad); text-underline-offset: 4px; }
+
+/* ---------- the Modifiers lesson ---------- */
+.lesson { overflow: auto; padding: 18px 16px 72px; }
+.lesson-body {
+  width: min(760px, 100%); margin: 0 auto; background: var(--surface); border-radius: var(--r-panel);
+  box-shadow: var(--card-shadow); padding: clamp(24px, 5vw, 56px);
+  font-size: 1.05rem; line-height: 1.6;
+}
+.lesson-kicker { margin: 0; color: var(--subj); font-weight: 600; font-size: var(--t-subhead); }
+.lesson-title { font-size: clamp(48px, 8vw, 72px); line-height: 1; margin: 6px 0 16px; }
+.lesson-lead { font-size: 1.2rem; line-height: 1.55; color: var(--label); margin: 0 0 8px; text-wrap: pretty; }
+.lesson-part { margin-top: 40px; }
+.lesson-part h2 { display: flex; align-items: center; gap: 12px; font-size: var(--t-title-3); line-height: 1.25; margin: 0 0 12px; }
+.part-n {
+  width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--subj); color: #fff; font: 700 var(--t-subhead) var(--font);
+}
+.lesson-part p { margin: 0 0 12px; }
+.ex { background: var(--fill-2); border-radius: 14px; padding: 16px 18px; margin: 12px 0; box-shadow: inset 0 0 0 1px var(--separator); }
+.ex p { margin: 0; font-family: var(--font-read); font-size: 1.18rem; line-height: 1.6; }
+.ex .ex-note { font-family: var(--font); font-size: var(--t-subhead); color: var(--label-2); margin-top: 8px; }
+.ex-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ex-pair .ex { margin: 0; }
+.ex-tag { display: inline-block; font: 700 var(--t-footnote) var(--font); margin-bottom: 6px; }
+.ex-bad { box-shadow: inset 0 0 0 1.5px var(--bad); background: var(--bad-soft); }
+.ex-bad .ex-tag { color: var(--bad); }
+.ex-ok { box-shadow: inset 0 0 0 1.5px var(--ok); background: var(--ok-soft); }
+.ex-ok .ex-tag { color: var(--ok); }
+mark.mod { background: var(--subj-soft); color: inherit; border-radius: 4px; padding: 1px 3px; box-shadow: inset 0 -2px 0 var(--subj); }
+.subj { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.clues, .solve, .flow { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
+.traps { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+.callout { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--tint-soft); box-shadow: inset 3px 0 0 var(--tint); font-size: 1rem; }
+.try-it { margin-top: 12px; }
+.try-q { font-weight: 600; }
+.try-choices { display: grid; gap: 8px; }
+.try-choices button {
+  display: flex; gap: 12px; align-items: center; text-align: left; min-height: 48px; padding: 8px 14px;
+  border: 0; border-radius: 12px; background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--separator);
+  font: 1.05rem var(--font-read); color: var(--label); cursor: pointer;
+}
+.try-choices button:hover { box-shadow: inset 0 0 0 1.5px var(--subj); }
+.try-choices .tl { width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 700 var(--t-caption-1) var(--font); box-shadow: inset 0 0 0 1.5px var(--label-3); color: var(--label-2); }
+.try-choices button.ok { background: var(--ok-soft); box-shadow: inset 0 0 0 1.5px var(--ok); }
+.try-choices button.bad { background: var(--bad-soft); box-shadow: inset 0 0 0 1.5px var(--bad); text-decoration: line-through; text-decoration-color: var(--bad); }
+.try-out { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 1rem; }
+.try-out.is-ok { background: var(--ok-soft); }
+.try-out.is-bad { background: var(--bad-soft); }
+.lesson-start { margin-top: 24px; min-height: 52px; padding: 0 28px; font-size: var(--t-headline); }
+@media (max-width: 640px) {
+  .ex-pair { grid-template-columns: 1fr; }
+  .lesson { padding: 10px 10px 60px; }
+  .lesson-body { padding: 26px 20px 32px; }
+  .yn-btn { flex: 1; }
+}
+.nobr { white-space: nowrap; }
+.choice .katex { font-size: 1.12em; }

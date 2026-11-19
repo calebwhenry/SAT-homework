@@ -11,8 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261113121554">
-  <link rel="stylesheet" href="css/style.css?v=20261113121554">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/tokens.css?v=20261118160102">
+  <link rel="stylesheet" href="css/style.css?v=20261118160102">
 </head>
 <body data-screen="loading">
   <!-- Dusk: one looping scene behind sign-in, home and the finished screen -->
@@ -98,8 +101,15 @@
         <div id="mc-passage" class="mc-passage"></div>
       </section>
       <section class="mc-right" aria-label="Question">
+        <div id="mc-steps" class="mod-steps" hidden></div>
         <p id="mc-stem" class="mc-stem"></p>
+        <figure id="mc-figure" class="mc-figure" hidden></figure>
         <div id="mc-choices" class="mc-choices" role="radiogroup"></div>
+        <div id="mc-typed" class="typed" hidden>
+          <label for="typed-input">Your answer</label>
+          <input id="typed-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="e.g. 7/2, 3.5, or -4">
+          <p class="typed-hint">Type a whole number, a decimal, or a fraction. Start negative answers with a minus sign.</p>
+        </div>
         <div id="mc-feedback" class="feedback mc-feedback" aria-live="polite" hidden></div>
       </section>
     </main>
@@ -110,6 +120,109 @@
         <button id="mc-next" class="btn">Next</button>
       </div>
     </footer>
+  </section>
+
+  <!-- Grammar (Modifiers) lesson -->
+  <section id="lesson" class="screen practice lesson-screen" hidden>
+    <header class="toolbar glass practice-bar">
+      <div class="bar-row">
+        <button class="pill-btn back-menu" data-go="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Homework</button>
+        <div class="bar-title"><span class="bar-set">Grammar (Modifiers)</span><span class="bar-count">Lesson</span></div>
+        <div class="who"><span class="who-name"></span><button class="pill-btn sign-out">Sign out</button></div>
+      </div>
+    </header>
+    <main id="lesson-scroll" class="lesson">
+      <article class="lesson-body">
+        <p class="lesson-kicker">Grammar lesson</p>
+        <h1 class="display lesson-title">Modifiers</h1>
+        <p class="lesson-lead">Some grammar questions are really asking one thing: <b>who or what is this phrase describing?</b> Once you can spot them, they're some of the quickest points on the test.</p>
+
+        <section class="lesson-part">
+          <h2><span class="part-n">1</span>What a modifier is</h2>
+          <p>A <b>modifier</b> is a describing phrase that can't stand on its own as a sentence. On the SAT, it usually opens the sentence and ends with a comma.</p>
+          <div class="ex">
+            <p><mark class="mod">Exhausted after the long hike,</mark> Maya fell asleep on the couch.</p>
+            <p class="ex-note">“Exhausted after the long hike” has no subject and no main verb. It just describes someone.</p>
+          </div>
+        </section>
+
+        <section class="lesson-part">
+          <h2><span class="part-n">2</span>The one rule</h2>
+          <p>The noun that comes <b>right after the comma</b> is the thing the modifier describes. So that noun has to be the thing the phrase is actually about.</p>
+          <div class="ex-pair">
+            <div class="ex ex-bad">
+              <span class="ex-tag">✗ Wrong</span>
+              <p><mark class="mod">Exhausted after the long hike,</mark> <span class="subj">the couch</span> looked inviting to Maya.</p>
+              <p class="ex-note">This says the couch went on a hike.</p>
+            </div>
+            <div class="ex ex-ok">
+              <span class="ex-tag">✓ Right</span>
+              <p><mark class="mod">Exhausted after the long hike,</mark> <span class="subj">Maya</span> fell asleep on the couch.</p>
+              <p class="ex-note">Maya was exhausted, and Maya comes first.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-part">
+          <h2><span class="part-n">3</span>How to spot a modifier question</h2>
+          <p>Look for all three clues:</p>
+          <ol class="clues">
+            <li><b>The sentence opens with a describing phrase.</b> It often starts with an <i>-ing</i> word (<i>Forming…</i>), an <i>-ed</i> word (<i>Established…</i>, <i>Laden…</i>), a word like <i>By</i>, <i>Upon</i> or <i>After</i> plus <i>-ing</i> (<i>By reducing…</i>), <i>Compared to…</i>, or a noun phrase (<i>A pioneer in the field…</i>).</li>
+            <li><b>The phrase ends with a comma or dash, and the blank comes right after it.</b></li>
+            <li><b>The choices are long and start with different nouns.</b> They say the same thing in different orders.</li>
+          </ol>
+          <div class="callout">
+            <b>Not every comma means a modifier question.</b> If the choices are just different forms of one word (<i>is / are</i>, <i>earned / earning</i>, <i>its / it’s</i>), the question is testing agreement, verb form, or possessives instead.
+          </div>
+        </section>
+
+        <section class="lesson-part">
+          <h2><span class="part-n">4</span>How to solve it</h2>
+          <ol class="solve">
+            <li><b>Highlight the modifier</b>, from its first word to the comma.</li>
+            <li><b>Ask: who or what is this describing?</b> Say it out loud if it helps: “What was established in 1936?”</li>
+            <li><b>Pick the choice that puts that noun first</b>, right after the comma.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-part">
+          <h2><span class="part-n">5</span>Traps to watch for</h2>
+          <ul class="traps">
+            <li><b>Possessives.</b> In “<i>Henry’s reign</i> resumed,” the first noun is <i>reign</i>, not Henry. If the modifier describes Henry, this is wrong.</li>
+            <li><b>Empty starters.</b> Choices that begin with <i>it</i>, <i>there</i>, or <i>this</i> (“it was demonstrated that…”) can’t be what the modifier describes.</li>
+            <li><b>The right noun, too late.</b> A choice can mention the right noun and still be wrong if something else comes first.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-part">
+          <h2><span class="part-n">6</span>Try one</h2>
+          <div class="ex">
+            <p><mark class="mod">Built in just eighteen months,</mark> <span class="blank" aria-label="blank"></span> ahead of schedule.</p>
+          </div>
+          <div class="try-it" data-yes="Right. What was built in eighteen months? The bridge, so <b>the new bridge</b> goes right after the comma." data-no="Not quite. Ask: what was built in eighteen months? Then find the choice that puts that noun right after the comma.">
+            <p class="try-q">Which choice completes the sentence?</p>
+            <div class="try-choices">
+              <button type="button" data-right="no" data-why="This says <b>the workers</b> were built in eighteen months."><span class="tl">A</span>the workers opened the new bridge to traffic</button>
+              <button type="button" data-right="yes"><span class="tl">B</span>the new bridge opened to traffic</button>
+              <button type="button" data-right="no" data-why="<b>It</b> is an empty starter. “It” wasn’t built in eighteen months."><span class="tl">C</span>it was the new bridge that opened to traffic</button>
+              <button type="button" data-right="no" data-why="Possessive trap: the first noun is <b>opening</b>, not bridge. The opening wasn’t built."><span class="tl">D</span>the bridge’s opening to traffic came</button>
+            </div>
+            <p class="try-out" aria-live="polite" hidden></p>
+          </div>
+        </section>
+
+        <section class="lesson-part how">
+          <h2><span class="part-n">7</span>How this assignment works</h2>
+          <p>About a third of these questions are modifier questions. The rest test other grammar, so you can practice telling them apart. For each one:</p>
+          <ol class="flow">
+            <li><b>Is this a modifier question?</b> Answer yes or no, and you’ll see right away if you were right.</li>
+            <li><b>Highlight the modifier</b> in the passage (modifier questions only).</li>
+            <li><b>Answer the question.</b> The choices are visible the whole time so you can use them as clues, but they unlock after the first steps.</li>
+          </ol>
+          <button class="btn primary lesson-start" data-lesson-start>Start the questions</button>
+        </section>
+      </article>
+    </main>
   </section>
 
   <!-- Subject & verb -->
@@ -206,7 +319,7 @@
 
   <div id="loading" class="screen center"><div class="spinner" role="status" aria-label="Loading"></div></div>
 
-  <script src="js/refraction.js?v=20261113121554" defer></script>
-  <script type="module" src="js/app.js?v=20261113121554"></script>
+  <script src="js/refraction.js?v=20261118160102" defer></script>
+  <script type="module" src="js/app.js?v=20261118160102"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 // Student page: sign-in, set menu, and the subject/verb practice.
-import * as api from "./api.js?v=20261113121554";
-import { showAuth } from "./auth.js?v=20261113121554";
-import { $, show, esc, showDone as showDoneScreen } from "./ui.js?v=20261113121554";
-import { openTrimSet } from "./trim.js?v=20261113121554";
-import { openChoiceSet } from "./mc.js?v=20261113121554";
+import * as api from "./api.js?v=20261118160102";
+import { showAuth } from "./auth.js?v=20261118160102";
+import { $, show, esc, showDone as showDoneScreen } from "./ui.js?v=20261118160102";
+import { openTrimSet } from "./trim.js?v=20261118160102";
+import { openChoiceSet } from "./mc.js?v=20261118160102";
 
 const state = {
   questions: [],
@@ -77,6 +77,10 @@ const ICONS = {
   multiple_choice: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.8v13.4c3.5-.3 6 .2 8 1.8 2-1.6 4.5-2.1 8-1.8V4.8c-3.5-.3-6 .2-8 1.7Z"/><path d="M12 6.5V20"/></svg>',
   // struck-through lines: cross out, then find
   trim_subject_verb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h7"/><path d="M3 12h18" stroke-width="2.4"/><path d="M15 17h5"/></svg>',
+  // square root over x: math
+  math: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h3l3 7 5-16h7"/><path d="m14.5 10 5 6M19.5 10l-5 6"/></svg>',
+  // highlighter over a line: find the modifier
+  modifier: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="m14 4 5 5-8 8H6v-5l8-8Z"/><path d="m11.5 6.5 5 5"/></svg>',
 };
 
 function ring(answered, total) {

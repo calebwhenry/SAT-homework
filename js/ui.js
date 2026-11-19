@@ -1,7 +1,7 @@
 // Small helpers shared by the student page modules.
 export const $ = (id) => document.getElementById(id);
 
-const SCREENS = ["loading", "auth", "profile", "menu", "practice", "mc", "trim", "done"];
+const SCREENS = ["loading", "auth", "profile", "menu", "practice", "mc", "trim", "lesson", "done"];
 const SCENIC = new Set(["auth", "profile", "menu", "done"]);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -27,11 +27,12 @@ export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-// Question text from the database may contain <i> for titles. Escape everything,
-// then allow only <i>/</i> back, and draw "______" as a blank line.
+// Question text from the database may contain <i> (titles), <u> (underlined portions) and
+// <em>/<b> (emphasis in explanations). Escape everything, allow only those tags back,
+// and draw "______" as a blank line.
 export function richText(s) {
   return esc(s)
-    .replace(/&lt;(\/?)i&gt;/g, "<$1i>")
+    .replace(/&lt;(\/?)(i|u|em|b)&gt;/g, "<$1$2>")
     .replace(/_{3,}/g, '<span class="blank" aria-label="blank"></span>');
 }
 
@@ -42,4 +43,24 @@ export function showDone({ title, score, detail, onReview }) {
   $("done-detail").textContent = detail;
   $("review").onclick = onReview;
   show("done");
+}
+
+// Math is written as LaTeX between \( \) (inline) and \[ \] (display); KaTeX draws it.
+export function typeset(el) {
+  if (!el || !window.renderMathInElement) return;
+  window.renderMathInElement(el, {
+    delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }],
+    throwOnError: false,
+  });
+  // Keep punctuation that follows an equation on the same line as it ("…, where a, b, and c").
+  for (const k of el.querySelectorAll(".katex:not(.katex-display .katex)")) {
+    const t = k.nextSibling;
+    const m = t && t.nodeType === Node.TEXT_NODE && t.data.match(/^[,.;:!?)]+/);
+    if (!m || k.parentElement.classList.contains("nobr")) continue;
+    const wrap = document.createElement("span");
+    wrap.className = "nobr";
+    k.replaceWith(wrap);
+    wrap.append(k, m[0]);
+    t.data = t.data.slice(m[0].length);
+  }
 }

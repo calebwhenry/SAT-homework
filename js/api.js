@@ -1,6 +1,6 @@
 // Every call to Supabase goes through this file.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=20261113121554";
+import { SUPABASE_URL, SUPABASE_KEY } from "./config.js?v=20261118160102";
 
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -57,7 +57,7 @@ export async function loadSets() {
 
 export async function loadChoiceQuestions(setId) {
   return check(await sb.from("choice_questions")
-    .select("id, set_id, position, difficulty, passage, stem, choices").eq("set_id", setId).order("position"));
+    .select("id, set_id, position, difficulty, passage, stem, choices, figure, figure_alt").eq("set_id", setId).order("position"));
 }
 
 // [{ id, set_id }] for every multiple-choice question, used to count progress per set.
@@ -71,6 +71,24 @@ export async function myChoiceResults() {
 
 export async function submitChoice(questionId, choice) {
   return check(await sb.rpc("submit_choice", { p_question_id: questionId, p_choice: choice }));
+}
+
+// Grammar (Modifiers): step 1 "Is this a modifier question?", step 2 highlight the modifier.
+export async function myModifierResults() {
+  return check(await sb.rpc("my_modifier_results"));
+}
+
+export async function submitModifierSpot(questionId, isModifier) {
+  return check(await sb.rpc("submit_modifier_spot", { p_question_id: questionId, p_is_modifier: isModifier }));
+}
+
+export async function submitModifierHighlight(questionId, start, end) {
+  return check(await sb.rpc("submit_modifier_highlight", { p_question_id: questionId, p_start: start, p_end: end }));
+}
+
+export async function teacherModifierData() {
+  const [attempts, keys] = await Promise.all([sb.rpc("teacher_modifier_attempts"), sb.rpc("teacher_modifier_keys")]);
+  return { attempts: check(attempts), keys: check(keys) };
 }
 
 export async function teacherChoiceData() {

@@ -46,3 +46,10 @@ The sign-in, home and finished screens sit on a looping dusk video (MotionSites 
 - **Student forgot their password:** in Supabase, go to Authentication > Users, find them, and use "Send password recovery" (requires custom SMTP) or delete the user so they can sign up again. Deleting a user also deletes their answers.
 - **Let a student redo a question:** delete their row from the `attempts` table.
 - **Change or add questions:** edit `supabase/questions.py`, run `python3 questions.py` to check every answer word is found, then load the generated `seed.sql` in the SQL editor.
+
+### Homework 3
+
+- **Math** (`kind = math`): 30 questions typed in as LaTeX (`supabase/sets/math_bank.py`, gitignored) and drawn with KaTeX. Graphs are cropped from the PDF into `assets/math/` (the minus signs on the axis labels were redrawn because they don't survive rendering). Questions with no choices take a typed answer; `submit_choice` accepts any equivalent value from `choice_keys.accepted` (`35/2` = `17.5`, `.09` = `0.09`, and a rounded decimal with at least two places).
+- **Grammar (Modifiers)** (`kind = modifier`): opens with a lesson (`#lesson` in `index.html`). Each question has three steps: "Is this a modifier question?" (`submit_modifier_spot`, graded right away), highlight the modifier in the passage (`submit_modifier_highlight`; right if it starts at the modifier's first word, stays inside it, and covers at least 3 words), then the answer (`submit_choice`). The choices are visible but locked until the first steps are done. Keys live in `modifier_keys` (`supabase/sets/modifier_bank.py`, gitignored).
+- **Reading 1 / Reading 2**: extracted with `extract_qbank.py`, which now also keeps underlined text (`<u>`).
+- `supabase/sets/build_hw3.py` builds the whole week into one JSON bundle. Schema: `supabase/schema_hw3.sql`.
