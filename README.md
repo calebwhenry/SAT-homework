@@ -53,3 +53,7 @@ The sign-in, home and finished screens sit on a looping dusk video (MotionSites 
 - **Grammar (Modifiers)** (`kind = modifier`): opens with a lesson (`#lesson` in `index.html`). Each question has three steps: "Is this a modifier question?" (`submit_modifier_spot`, graded right away), highlight the modifier in the passage (`submit_modifier_highlight`; right if it starts at the modifier's first word, stays inside it, and covers at least 3 words), then the answer (`submit_choice`). The choices are visible but locked until the first steps are done. Keys live in `modifier_keys` (`supabase/sets/modifier_bank.py`, gitignored).
 - **Reading 1 / Reading 2**: extracted with `extract_qbank.py`, which now also keeps underlined text (`<u>`).
 - `supabase/sets/build_hw3.py` builds the whole week into one JSON bundle. Schema: `supabase/schema_hw3.sql`.
+
+### Homework 4
+
+- **Inferences** (`kind = multiple_choice`, set id `inferences`): 25 hard Inferences questions from the College Board question bank, with active practice-test questions excluded and none repeated from earlier homework. They were read from the question bank's previews into `supabase/sets/inferences.json` (gitignored) and built with `supabase/sets/build_hw4.py`. No schema changes. `qbank_util.py` holds the explanation splitter shared with `build_hw3.py`.
