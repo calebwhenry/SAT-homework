@@ -10,8 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from math_bank import Q as MATH                  # noqa: E402
 from modifier_bank import MODIFIERS, NOT_MODIFIER, category  # noqa: E402
-from load_main_idea import join_verse            # noqa: E402
-from qbank_util import split_rationale           # noqa: E402
+from qbank_util import join_verse, split_rationale  # noqa: E402
 
 HW = 3
 SETS = [

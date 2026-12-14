@@ -1,4 +1,5 @@
 """Shared helpers for question-bank sets."""
+import html
 import re
 
 
@@ -24,3 +25,21 @@ def split_rationale(answer, rationale):
             right = body
     ok = right and sorted(wrong) == sorted(set("ABCD") - {answer})
     return (right, wrong) if ok else (None, None)
+
+
+def plain(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+def join_verse(paras):
+    """Short lines (poetry) are joined into one paragraph with line breaks."""
+    out, run = [], []
+    for p in paras:
+        if len(plain(p)) <= 60:
+            run.append(p)
+        else:
+            if run: out.append("\n".join(run) if len(run) > 1 else run[0]); run = []
+            out.append(p)
+    if run:
+        out.append("\n".join(run) if len(run) > 1 else run[0])
+    return out

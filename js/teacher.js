@@ -1,6 +1,6 @@
 // Teacher dashboard: class totals, per-student scores, most-missed questions.
-import * as api from "./api.js?v=20261119115517";
-import { showAuth } from "./auth.js?v=20261119115517";
+import * as api from "./api.js?v=20261213194021";
+import { showAuth } from "./auth.js?v=20261213194021";
 
 const $ = (id) => document.getElementById(id);
 const SCREENS = ["loading", "auth", "denied", "dash"];

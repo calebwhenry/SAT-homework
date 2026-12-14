@@ -1,10 +1,10 @@
 // Multiple-choice practice (question-bank sets), one question at a time.
 // Also runs Math (equations, figures, typed answers) and Grammar (Modifiers), which adds the
 // spot → highlight steps before the answer (see modifier.js).
-import * as api from "./api.js?v=20261119115517";
-import { $, show, esc, richText, showDone, typeset } from "./ui.js?v=20261119115517";
-import { tokenize, paragraphHtml, stepsHtml, isUnlocked } from "./modifier.js?v=20261119115517";
-import { lessonSeen } from "./lesson.js?v=20261119115517";
+import * as api from "./api.js?v=20261213194021";
+import { $, show, esc, richText, showDone, typeset } from "./ui.js?v=20261213194021";
+import { tokenize, paragraphHtml, stepsHtml, isUnlocked } from "./modifier.js?v=20261213194021";
+import { lessonSeen } from "./lesson.js?v=20261213194021";
 
 const LETTERS = ["A", "B", "C", "D"];
 const st = {
@@ -132,7 +132,11 @@ function render() {
 
   const fig = $("mc-figure");
   fig.hidden = !q.figure;
-  fig.innerHTML = q.figure ? `<img src="assets/${esc(q.figure)}" alt="${esc(q.figure_alt || "Figure for this question")}">` : "";
+  fig.innerHTML = q.figure ? `<a href="assets/${esc(q.figure)}" target="_blank" rel="noopener" title="Open full size">` +
+    `<img src="assets/${esc(q.figure)}" alt="${esc(q.figure_alt || "Figure for this question")}"></a>` : "";
+  // A reading passage's table goes above the passage, as on the SAT; math figures stay with the question.
+  if (q.figure && q.passage.length) $("mc-passage").before(fig);
+  else $("mc-stem").after(fig);
 
   const steps = $("mc-steps");
   steps.hidden = !isMod();

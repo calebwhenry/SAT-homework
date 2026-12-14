@@ -682,3 +682,5 @@ a.set-row.lesson-row { padding-top: 10px; padding-bottom: 10px; }
   .bar-row:has(#mc-lesson:not([hidden])) { grid-template-columns: auto 1fr auto; }
   .bar-row:has(#mc-lesson:not([hidden])) .bar-title { justify-items: center; }
 }
+.mc-figure a { display: inline-block; max-width: 100%; cursor: zoom-in; border-radius: 12px; }
+.mc-figure a:focus-visible { outline: 2px solid var(--accent, #7c5cff); outline-offset: 3px; }

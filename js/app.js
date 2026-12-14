@@ -1,10 +1,10 @@
 // Student page: sign-in, set menu, and the subject/verb practice.
-import * as api from "./api.js?v=20261119115517";
-import { showAuth } from "./auth.js?v=20261119115517";
-import { $, show, esc, showDone as showDoneScreen } from "./ui.js?v=20261119115517";
-import { openTrimSet } from "./trim.js?v=20261119115517";
-import { openChoiceSet } from "./mc.js?v=20261119115517";
-import { openLesson } from "./lesson.js?v=20261119115517";
+import * as api from "./api.js?v=20261213194021";
+import { showAuth } from "./auth.js?v=20261213194021";
+import { $, show, esc, showDone as showDoneScreen } from "./ui.js?v=20261213194021";
+import { openTrimSet } from "./trim.js?v=20261213194021";
+import { openChoiceSet } from "./mc.js?v=20261213194021";
+import { openLesson } from "./lesson.js?v=20261213194021";
 
 const state = {
   questions: [],

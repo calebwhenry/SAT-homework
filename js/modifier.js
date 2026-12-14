@@ -4,7 +4,7 @@
 //   3. Answer the question. The choices are visible the whole time but locked until 1 and 2 are done.
 // The server keeps the first try at each step (submit_modifier_spot / submit_modifier_highlight).
 
-import { esc, richText } from "./ui.js?v=20261119115517";
+import { esc, richText } from "./ui.js?v=20261213194021";
 
 // Word tokens of a passage paragraph. Must match build_hw3.py words_of(): tags removed, a blank
 // ("______") is its own word, split on whitespace. Each word keeps which letters were italic.

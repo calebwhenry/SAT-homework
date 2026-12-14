@@ -1,6 +1,6 @@
 // The Modifiers lesson. It has its own address (#<set id>/lesson), so it can be opened any time:
 // from the home screen, the Lesson button on the question screen, or "Review the lesson".
-import { $, show } from "./ui.js?v=20261119115517";
+import { $, show } from "./ui.js?v=20261213194021";
 
 const KEY = (id) => `lesson-seen:${id}`;
 

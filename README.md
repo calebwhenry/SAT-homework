@@ -57,3 +57,9 @@ The sign-in, home and finished screens sit on a looping dusk video (MotionSites 
 ### Homework 4
 
 - **Inferences** (`kind = multiple_choice`, set id `inferences`): 25 hard Inferences questions from the College Board question bank, with active practice-test questions excluded and none repeated from earlier homework. They were read from the question bank's previews into `supabase/sets/inferences.json` (gitignored) and built with `supabase/sets/build_hw4.py`. No schema changes. `qbank_util.py` holds the explanation splitter shared with `build_hw3.py`.
+
+### Homework 5
+
+- **Math 1 (Algebra)** and **Math 2 (Geometry & Trig)** (`kind = math`): 15 hard questions each, taken from the question bank's previews. Their MathJax equations are turned into KaTeX LaTeX (MathML → `mathml-to-latex`, every formula checked with KaTeX). From all the hard, non-practice-test questions, the ones picked lean toward typed answers and long, multi-step solutions, spread across skills.
+- **Reading (Command of Evidence)** and **Writing (Boundaries)** (`kind = multiple_choice`): 20 hard questions each. Command of Evidence includes 5 data-table questions; each table is drawn as an image in `assets/rw/` and appears above the passage (tap to open full size).
+- None repeat earlier homework (checked against the full list of assigned IDs). Built with `supabase/sets/build_hw5.py`; `qbank_util.py` now also holds `join_verse`.
